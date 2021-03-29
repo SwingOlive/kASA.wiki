@@ -1,4 +1,4 @@
-### Identify
+
 ##### Context
 This mode compares sequencing data with the built index. 
 

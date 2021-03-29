@@ -1,4 +1,4 @@
-### Basic
+
 
 The first letter after a "-" is the short version of a parameter, "--" is the longer one. If no `<...>` follows a parameter, it's a boolean flag.
 

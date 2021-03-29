@@ -1,4 +1,4 @@
-### Update
+
 ##### Context
 Keeping the same index for years may not be that good an idea so kASA gives you the possibility to add genomic material to an existing index.
 First, you need a fasta file or a folder with fasta files and a call to `update` with the `-o` parameter to specify where to put the new index if you don't want to overwrite the existing one.

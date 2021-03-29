@@ -1,4 +1,4 @@
-### Identify multiple
+
 ##### Context
 This mode calls identify on multiple files at the same time.
 

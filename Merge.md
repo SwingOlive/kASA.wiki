@@ -1,5 +1,4 @@
 
-### Merge
 ##### Context 
 This mode merges two indices into one.
 

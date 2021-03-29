@@ -1,4 +1,4 @@
-## Modes and parameters
+
 
 In this part, you can learn how to `build` your index, `identify` known stuff, `update` your index or `shrink` it to fit onto smaller platforms like external drives.
 

@@ -1,4 +1,4 @@
-### Build
+
 ##### Context
 This mode creates an index file, a frequency file (containing the amount of k-mers for each taxon) and a prefix trie out of the fasta file(s) you used in the previous mode.
 

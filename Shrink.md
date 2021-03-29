@@ -1,5 +1,5 @@
 
-### Shrink
+
 ##### Context 
 Should updating your index not happen that often or you would like better performance and less space usage on your disk, shrinking it does the trick. kASA has multiple options:
 
