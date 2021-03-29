@@ -1,0 +1,21 @@
+
+## Todos and upcoming
+- ~~Kraken-like output out of kASAs identification file~~
+- ~~Reworked building algorithm~~
+- ~~Join two built indices~~
+- ~~New shrink mode deleting k-mers that are overrepresented~~
+- ~~Native support of the nr and other translated sequences~~
+- ~~Allow gzipped files as input for `build`~~
+- ~~RAM mode~~
+- ~~Support of Clang (macOS)~~
+- ~~Snakemake pipeline for quality control~~
+- ~~TaxIDs can now be strings as well~~
+- ~~Consideration of paired-end information~~
+- ~~Larger k's than 12~~
+- Profiles normalized to genome length, for now you could hack that with the frequency file
+- Support of [Recentrifuge](https://github.com/khyox/recentrifuge)
+- Support of [bioconda](https://bioconda.github.io/)/[Snakemake](https://snakemake.readthedocs.io/en/stable/)
+- Small collection of adapter sequences
+- bzip2 support
+- Live streaming of .bcl files
+- Support of ARM64 architecture

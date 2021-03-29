@@ -1,0 +1,33 @@
+{
+  "menu": {
+    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
+    "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
+    "category-1": "{{{subitems}}}\n"
+  },
+  "rules": {
+    "exclude": [
+      "Home.md"
+    ],
+    "order": [
+      "Before-you-start.md",
+      "Install.md",
+      "Modes-and-Parameters.md",
+      "Basic-Parameters.md",
+      "Generate-Content-File.md",
+      "Build.md",
+      "Identify.md",
+      "Identify_Multiple.md",
+      "Update.md",
+      "Shrink.md",
+      "Merge.md",
+      "Miscellaneous.md",
+      "Scripts.md",
+      "TODOS.md"
+    ]
+  },
+  "separator": ":",
+  "linkTemplate": "./%s",
+  "menuFile": "_Sidebar.md",
+  "multilang": false,
+  "menuOnly": true
+}
