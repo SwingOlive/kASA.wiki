@@ -24,9 +24,9 @@ Clone the repository with `git clone https://github.com/SilvioWeging/kASA.git`.
 
 First, build the zlib by going into the folder `zlib`.
 
-Call `chmod +x configure` to give the file execution rights.
+Call `chmod +x configure` to give the file `configure` execution rights.
 
-Create the folder `zlibBuild` and `cd` into it.
+Create the folder `zlibBuild` with `mkdir zlibBuild` and `cd` into it.
 
 Type `../configure` and after that `make`.
 
