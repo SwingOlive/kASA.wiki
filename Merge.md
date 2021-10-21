@@ -9,8 +9,8 @@ Both indices must have been created with the same bit size (64 or 128). The cont
 * `-c1 <file>`: Content file of the first index. Default: <index>_content.txt
 * `-c2 <file>`: Content file of the second index. Default: Same as above.
 * `-co <file>`: Content file in which the two will be merged. Default: Same as above.
-* `-d (--database) <file>`: First index.
-* `-i (--input) <file>`: Second index.
+* `--firstIndex <file>`: First index.
+* `--secondIndex <file>`: Second index.
 * `-o (--outgoing) <file>`: Resulting merged index. Default: None.
 
 ##### Example call
