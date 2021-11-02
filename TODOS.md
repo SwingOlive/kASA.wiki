@@ -12,7 +12,7 @@
 - ~~TaxIDs can now be strings as well~~
 - ~~Consideration of paired-end information~~
 - ~~Larger k's than 12~~
-- Profiles normalized to genome length, for now you could hack that with the frequency file
+- ~~Profiles normalized to genome length, for now you could hack that with the frequency file~~
 - Support of [Recentrifuge](https://github.com/khyox/recentrifuge)
 - Support of [bioconda](https://bioconda.github.io/)/[Snakemake](https://snakemake.readthedocs.io/en/stable/)
 - Small collection of adapter sequences
