@@ -17,7 +17,7 @@ If you want to optimise precision over sensitivity, you could use `k 12 12` and/
 Another important thing here is the output. Or the output**s** if you want. kASA can give you two files, one contains the per-read information, which taxa were found (identification file, by default in json format) and the other a table of how much of each taxon was found (the profile, a csv file).
 But because too much information isn't always nice, you can specify how much taxa with different score shall be shown for each read (e.g. `-b 5` shows best 5 hits). 
 
-The per read error score ranges from -1 to 1. A 1 means that the best score deviates as far as possible from the optimal score, 0 means a perfect match and -1 means that the reverse complement also fits perfectly. In tsv format, only the error of the best score is printed.
+The per read error score ranges from 0 to 1 where 0 means a perfect match and 1 that almost nothing matched.
 
 Note, that if you input a folder, file names are appended to your string given via `-p` or `-q`. If for example a folder contains two files named `example1.fq` and `example2.fasta` with `-p example/work/results/out_` as a parameter, then kASA will generate two output files named `out_example1.fq.csv` and `out_example2.fasta.csv`.
 
@@ -48,9 +48,10 @@ The first line of the profile is always "not identified" followed by zeroes for 
 * `-1`: First file in a paired-end pair.
 * `-2`: Second file in a paired-end pair. Both `-1` and `-2` must be used and `-i` will be ignored for this call. Paired-end can only be files, no folders.
 * `--coverage`: Appends total counts and coverage percentage to the profile. If for example a file contained a whole genome of a taxon, the count should be equal to the number of k-mers in the index and the coverage be 100%. Therefore: the higher the coverage, the more likely it is for that taxon to truly be inside the sequenced data. Input must be processed in one go and not in chunks so please provide enough RAM. Also, `--six` must be chosen as number of frames if the index was build with six frames. Default: off.
-* `--filter <out for clean fastq/as> <out for contaminated fastq/as>`: Filters out matched reads and puts out two types of files, clean and contaminated fastq/fasta (depending on the input). File endings are generated automatically so you only need to specify the prefix, e.g. /some/path/clean. If one of the outputs is not desired, replace it with _. Supports paired-end input and output. Default: no filtering.
-* `--errorThreshold <float>`: Everything below this error threshold gets filtered out. Error means 1: no match, 0: perfect match, -1: even the reverse complement matched. Default: 0.5.
+* `--filter <out for clean fastq/as> <out for contaminated fastq/as>`: See [filtering](#filtering) below. Default: no filtering.
+* `--errorThreshold <float>`: Everything below this error threshold gets filtered out. Error means 1: no match, 0: perfect match. Default: 0.5.
 * `--gzip`: Gzips the filtered outputs. Default: off.
+* `--coherence`: See [filtering](#filtering) below. Default: off.
 ##### Example call
 ```
 <path to kASA>/kASA identify -c <content file> -d <path and name of index file> -i <input file or folder> -p <path and name of profile output> -q <path and name of read wise analysis> -m <amount of available GB> -t <path to temporary directory> -k <highest k> <lowest k> -n <number of parallel threads>
@@ -103,3 +104,11 @@ To get a hint which one would be more relevant to you, check your index with a c
 
 Relative frequencies in the human readable profile are given for the largest k. The "Overall (unique) relative frequency" is calculated by dividing the (non-)unique counts by the total number of k-mers from the input.
 This is also printed in the verbose mode like: "OUT: Number of k-mers in input: ... of which ... % were identified." for the largest k.
+
+###### Filtering
+kASA can filter matched reads by the error score (`--errorThreshold <threshold>`) and put out two types of files: clean and contaminated fastq/fasta, depending on the input. File endings are generated automatically so you only need to specify the prefix, e.g. /some/path/clean. If one of the outputs is not desired, replace it with _. Supports paired-end input and output.
+
+In addition, we implemented an optional post-processing which culminates in a "coherence score" available with `--coherence` that is printed alongside the other scores. It increases execution time and has a few restrictions: There is no paired-end support (as it was developed for very long reads), and supports only one taxon in the index.
+The motivation is mainly the decontamination of long reads. This means that all undesired taxa are merged into one entry in the content file and the index is used to identify reads that should be filtered out. Because Nanopore and PacBio reads contain a lot of sequencing errors, it is not always easy to filter by error score. In this case, the coherence score can help. In short: the closer the value is to the maximum k used, the more likely it is, that this read should be filtered out. This means that a read with an error score of for example 0.8 can still have a coherence of 11.98 which shows that at least some parts of the read matched quite well to the reference (assuming a maximum k of 12). However, filtering by coherence score has to be done manually as of now.
+
+In more detail: The coherence score shows how long the longest overlap of k-mers was and how often it occured. An overlap means here the total number of amino acid-coded letters that matched the same position in the read. It can at most be maximum k - 1. If for example ABCDEFGHI was the translated read and the k-mers ABCDE and BCDEF matched it, the overlap is BCDE with a length of 4. Should furthermore the k-mers CDEFG and DEFGH match, the overlap is 4 each time so this overlap occured 3 times. The coherence score would thus be: 4.666666~ with the number in front the decimal point being the largest overlap and the numbers after the decimal point (x) showing how often it occured (can be calculated by 1/(1-0.x)). So should 12 be the maximum k, a read with a coherence score of 11.9999 would indicate that this read had 10000 matches with an overlap of length 11 each (which is the best possible length).

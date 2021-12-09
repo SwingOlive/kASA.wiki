@@ -1,6 +1,8 @@
 This is the wiki to the official repository of kASA - <u>k</u>-Mer <u>A</u>nalysis of <u>S</u>equences based on <u>A</u>mino acid-like encoding.
 
 Recent updates:
+* 2021-12-08: Fix of the error score, coherence score added, conda support added.
+
 * 2021-11-02: Filtering during identification can be enabled. This splits the reads from the input fastq/fasta files into two groups: Those that match well enough, and those that don't.
 
 * 2021-10-21: Coverages can now be added to the profile output. This comes at a price though as the input needs to be processed in one go and six translation frames are required in both the index as well as the input. A Warning will be printed if both requirements are not fulfilled.
